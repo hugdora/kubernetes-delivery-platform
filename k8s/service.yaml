@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: node-app-service
+  namespace: default
+  labels:
+    app: node-app
+spec:
+  # ClusterIP — internal only, Ingress routes external traffic
+  type: ClusterIP
+  selector:
+    app: node-app
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80           # Port the Service listens on
+      targetPort: 3000   # Port the container listens on

@@ -1,0 +1,46 @@
+# Default values for kubernetes-app Helm chart
+# Override with: helm upgrade --install node-app ./helm/kubernetes-app -f custom-values.yaml
+
+replicaCount: 2
+
+image:
+  repository: node-app
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+
+ingress:
+  enabled: true
+  className: nginx
+  host: node-app.local
+
+resources:
+  requests:
+    memory: "64Mi"
+    cpu: "100m"
+  limits:
+    memory: "128Mi"
+    cpu: "250m"
+
+config:
+  NODE_ENV: "production"
+  PORT: "3000"
+  APP_VERSION: "1.0.0"
+
+probes:
+  readiness:
+    path: /ready
+    initialDelaySeconds: 10
+    periodSeconds: 5
+  liveness:
+    path: /live
+    initialDelaySeconds: 30
+    periodSeconds: 10
+  startup:
+    path: /live
+    failureThreshold: 6
+    periodSeconds: 10
